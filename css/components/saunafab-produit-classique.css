@@ -1,0 +1,237 @@
+/* Classic WooCommerce template: target its Elementor container or an explicit CSS ID. */
+body.single-product :is(#sf-produit-classique, .elementor-element-7554cdc) {
+    --sf-classic-blue: var(--sf-blue, #16354b);
+    --sf-classic-white: var(--sf-white, #faf8f3);
+    --sf-classic-cream: var(--sf-cream, #f3eee4);
+    --sf-classic-border: rgba(22, 53, 75, .18);
+    --sf-classic-heading: var(--sf-font-heading, Georgia, serif);
+    --sf-classic-body: var(--sf-font-body, Arial, sans-serif);
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    align-items: start;
+    grid-template-rows: auto 1fr;
+    column-gap: clamp(22px, 4vw, 48px);
+    row-gap: 18px;
+    width: var(--sf-aligned-width, min(1180px, calc(100% - 38px)));
+    max-width: 100%;
+    margin: clamp(28px, 5vw, 64px) auto;
+    padding: clamp(18px, 4vw, 40px);
+    border: 1px solid var(--sf-classic-border);
+    border-radius: var(--sf-radius, 20px);
+    background: var(--sf-classic-white);
+    color: var(--sf-classic-blue);
+    font-family: var(--sf-classic-body);
+}
+
+body.single-product :is(#sf-produit-classique, .elementor-element-7554cdc) > .e-con {
+    --width: 100%;
+    --content-width: 100%;
+    --padding-top: 0px;
+    --padding-right: 0px;
+    --padding-bottom: 0px;
+    --padding-left: 0px;
+    width: 100%;
+    min-width: 0;
+    padding: 0;
+    align-self: start;
+}
+
+body.single-product :is(#sf-produit-classique, .elementor-element-7554cdc) > .e-con > .e-con-inner {
+    width: 100%;
+    max-width: none;
+    padding: 0;
+    gap: 18px;
+    justify-content: flex-start;
+}
+
+/* Let the gallery and description occupy separate columns while keeping Elementor widgets intact. */
+body.single-product :is(#sf-produit-classique, .elementor-element-7554cdc)
+    > .e-con:has(> .e-con-inner > .elementor-widget-wpr-product-media),
+body.single-product :is(#sf-produit-classique, .elementor-element-7554cdc)
+    > .e-con:has(> .e-con-inner > .elementor-widget-wpr-product-media) > .e-con-inner {
+    display: contents;
+}
+
+body.single-product :is(#sf-produit-classique, .elementor-element-7554cdc) .elementor-widget-wpr-product-media {
+    grid-area: 1 / 1 / span 2 / 2;
+    width: 100%;
+    min-width: 0;
+}
+
+body.single-product :is(#sf-produit-classique, .elementor-element-7554cdc) .elementor-widget-wpr-product-description {
+    grid-area: 1 / 2 / 2 / 3;
+    width: 100%;
+    min-width: 0;
+}
+
+body.single-product :is(#sf-produit-classique, .elementor-element-7554cdc)
+    > .e-con:has(.elementor-widget-wpr-product-add-to-cart) {
+    grid-area: 2 / 2 / 3 / 3;
+}
+
+body.single-product :is(#sf-produit-classique, .elementor-element-7554cdc) .wpr-product-media-wrap .flex-viewport {
+    border-radius: 12px;
+    background: var(--sf-classic-cream);
+}
+
+body.single-product :is(#sf-produit-classique, .elementor-element-7554cdc) .woocommerce-product-gallery__image > a {
+    display: block;
+}
+
+body.single-product :is(#sf-produit-classique, .elementor-element-7554cdc) .woocommerce-product-gallery__image > a > img:not(.zoomImg) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 12px;
+}
+
+body.single-product :is(#sf-produit-classique, .elementor-element-7554cdc) .elementor-widget-wpr-product-additional-information:has(.wpr-product-additional-information:empty),
+body.single-product :is(#sf-produit-classique, .elementor-element-7554cdc) .elementor-widget-wpr-product-description:has(.wpr-product-description:empty) {
+    display: none;
+}
+
+body.single-product :is(#sf-produit-classique, .elementor-element-7554cdc) .wpr-product-description {
+    box-sizing: border-box;
+    padding: clamp(16px, 2.5vw, 28px);
+    border: 1px solid var(--sf-classic-border);
+    border-inline-start: 3px solid var(--sf-classic-blue);
+    border-radius: 12px;
+    background: var(--sf-classic-cream);
+    color: var(--sf-ink, #201d1a);
+    font: 400 16px/1.65 var(--sf-classic-body);
+    overflow-wrap: anywhere;
+}
+
+body.single-product :is(#sf-produit-classique, .elementor-element-7554cdc) .wpr-product-description :is(h2, h3, h4) {
+    margin: 1em 0 .45em;
+    color: var(--sf-classic-blue);
+    font: 600 clamp(20px, 2.5vw, 28px)/1.2 var(--sf-classic-heading);
+}
+
+body.single-product :is(#sf-produit-classique, .elementor-element-7554cdc) .wpr-product-description > :first-child { margin-block-start: 0; }
+body.single-product :is(#sf-produit-classique, .elementor-element-7554cdc) .wpr-product-description > :last-child { margin-block-end: 0; }
+
+body.single-product :is(#sf-produit-classique, .elementor-element-7554cdc) .wpr-product-price {
+    box-sizing: border-box;
+    width: 100%;
+    padding: clamp(14px, 2.5vw, 22px);
+    border: 1px solid var(--sf-classic-border);
+    border-radius: 12px;
+    background: var(--sf-classic-cream);
+    color: var(--sf-classic-blue);
+}
+
+body.single-product :is(#sf-produit-classique, .elementor-element-7554cdc) .wpr-product-price :is(.amount, .woocommerce-Price-currencySymbol) {
+    color: inherit;
+    font: 600 clamp(28px, 4vw, 44px)/1.15 var(--sf-classic-heading);
+}
+
+body.single-product :is(#sf-produit-classique, .elementor-element-7554cdc) .wpr-product-add-to-cart form.cart {
+    width: 100%;
+    margin: 0;
+}
+
+body.single-product :is(#sf-produit-classique, .elementor-element-7554cdc) .wpr-product-add-to-cart .wpr-simple-qty-wrap {
+    display: flex;
+    flex-flow: row wrap;
+    align-items: stretch;
+    gap: 12px;
+    width: 100%;
+    margin: 0;
+}
+
+body.single-product :is(#sf-produit-classique, .elementor-element-7554cdc) .wpr-product-add-to-cart .wpr-quantity-wrapper {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: stretch;
+    order: -1;
+    margin: 0;
+    border: 1px solid var(--sf-classic-border);
+    border-radius: 10px;
+    background: #fff;
+    color: var(--sf-classic-blue);
+}
+
+body.single-product :is(#sf-produit-classique, .elementor-element-7554cdc) .wpr-product-add-to-cart .quantity { margin: 0; }
+
+body.single-product :is(#sf-produit-classique, .elementor-element-7554cdc) .wpr-product-add-to-cart .quantity input.qty {
+    box-sizing: border-box;
+    width: 56px;
+    height: 100%;
+    min-height: 48px;
+    margin: 0;
+    padding: 0 6px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: inherit;
+    font: 600 16px/1 var(--sf-classic-body);
+    text-align: center;
+}
+
+body.single-product :is(#sf-produit-classique, .elementor-element-7554cdc) .wpr-product-add-to-cart .wpr-add-to-cart-icons-wrap {
+    display: flex;
+    flex-direction: column;
+    border-inline-start: 1px solid var(--sf-classic-border);
+}
+
+body.single-product :is(#sf-produit-classique, .elementor-element-7554cdc) .wpr-product-add-to-cart .wpr-add-to-cart-icons-wrap i {
+    display: grid;
+    place-items: center;
+    flex: 1;
+    width: 30px;
+    min-height: 24px;
+    border: 0;
+    background: transparent;
+    color: var(--sf-classic-blue);
+}
+
+body.single-product :is(#sf-produit-classique, .elementor-element-7554cdc) .wpr-add-to-cart-icons-wrap i + i {
+    border-top: 1px solid var(--sf-classic-border);
+}
+
+body.single-product :is(#sf-produit-classique, .elementor-element-7554cdc) .wpr-add-to-cart-icons-wrap i:hover {
+    background: var(--sf-classic-cream);
+}
+
+body.single-product :is(#sf-produit-classique, .elementor-element-7554cdc) .wpr-product-add-to-cart .single_add_to_cart_button {
+    flex: 1 1 165px;
+    width: auto;
+    min-height: 50px;
+    height: auto;
+    margin: 0;
+    padding: 10px 18px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--sf-classic-blue);
+    color: var(--sf-classic-white);
+    font: 600 14px/1.4 var(--sf-classic-body);
+    text-align: center;
+}
+
+body.single-product :is(#sf-produit-classique, .elementor-element-7554cdc) .wpr-product-add-to-cart .single_add_to_cart_button:hover {
+    background: var(--sf-ink, #201d1a);
+}
+
+body.single-product :is(#sf-produit-classique, .elementor-element-7554cdc) :is(a, input.qty, button):focus-visible {
+    outline: 2px solid var(--sf-classic-blue);
+    outline-offset: 3px;
+}
+
+@media (max-width: 767px) {
+    body.single-product :is(#sf-produit-classique, .elementor-element-7554cdc) {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: none;
+    }
+
+    body.single-product :is(#sf-produit-classique, .elementor-element-7554cdc)
+        :is(.elementor-widget-wpr-product-media, .elementor-widget-wpr-product-description),
+    body.single-product :is(#sf-produit-classique, .elementor-element-7554cdc)
+        > .e-con:has(.elementor-widget-wpr-product-add-to-cart) {
+        grid-area: auto;
+    }
+}

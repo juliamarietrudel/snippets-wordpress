@@ -65,6 +65,9 @@
     gap: clamp(22px, 4vw, 52px);
 }
 
+#sf-saunas-modeles .sf-saunas__models { grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+#sf-saunas-modeles .sf-saunas__model { scroll-margin-top: 120px; }
+
 .sf-saunas .sf-saunas__model {
     display: flex;
     flex-direction: column;

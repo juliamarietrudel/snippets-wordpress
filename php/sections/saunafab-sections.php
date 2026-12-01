@@ -8,8 +8,8 @@ defined('ABSPATH') || exit;
 add_shortcode('saunafab_hero', static function () {
     $images = [
         'hero' => defined('SAUNAFAB_LOCAL_PREVIEW') && SAUNAFAB_LOCAL_PREVIEW
-            ? '/snippets-wordpress/images/sauna-square-edited.png'
-            : 'https://saunafab.ca/wp-content/uploads/2026/10/sauna-square-edited.png',
+            ? '/snippets-wordpress/images/saunas-baril-et-bains-edited.png'
+            : 'https://saunafab.ca/wp-content/uploads/2026/10/saunas-baril-et-bains-edited.png',
     ];
     ob_start();
     ?>
@@ -23,7 +23,7 @@ add_shortcode('saunafab_hero', static function () {
                     <p class="sf-hero-lede">Saunas en cèdre fabriqués au Québec, conçus pour votre bien-être.</p>
                     <div class="sf-actions">
                         <a class="sf-button sf-button-primary" href="<?php echo esc_url(is_front_page() ? '#sf-sur-mesure' : home_url('/#sf-sur-mesure')); ?>">Créer mon sauna <span aria-hidden="true">→</span></a>
-                        <a class="sf-button sf-button-outline" href="<?php echo esc_url(is_front_page() ? '#sf-modeles' : home_url('/#sf-modeles')); ?>">Voir nos modèles</a>
+                        <a class="sf-button sf-button-outline" href="<?php echo esc_url(is_front_page() ? '#sf-univers' : home_url('/#sf-univers')); ?>">Voir nos modèles</a>
                     </div>
                 </div>
             </div>
@@ -34,10 +34,12 @@ add_shortcode('saunafab_hero', static function () {
     return ob_get_clean();
 });
 
-add_shortcode('saunafab_univers', static function () {
+$saunafab_univers_shortcode = static function () {
     // Embed the icons so WordPress does not need separate media uploads.
     $product_icons = [
         'sauna' => 'data:image/svg+xml,' . rawurlencode('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 210" fill="none" stroke="#FAF8F3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M108 163c-38 0-65-28-65-64s27-65 65-65h29c38 0 65 29 65 65s-27 64-65 64Z"/><ellipse cx="108" cy="99" rx="54" ry="64"/><path d="M91 159V76a17 17 0 0 1 34 0v83M98 81h20v48H98Z M119 140v7M66 156l-5 17h31l4-11m49-1 4 12h31l-7-20"/><g stroke-width="1" opacity=".6"><path d="M141 41h18m-8 16h29m-22 21h38m-34 22h40m-44 23h39m-48 21h35M64 61l15 10M55 90h23m-20 32 20-8m-8 32 11-12M94 40v13m23-15v11"/></g><path d="M165 47c11 31 11 73-2 104" stroke-width="3" opacity=".65"/><path d="M46 180h154" stroke-width="1" opacity=".35"/></svg>'),
+        'cube' => 'data:image/svg+xml,' . rawurlencode('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 210" fill="none" stroke="#FAF8F3" stroke-width="1.6"><rect x="44" y="45" width="135" height="120" rx="0"/><path d="M179 61l16-12v99l-16 17M195 49l-34-16H74L51 48M92 164V75h47v89m-10-51v13M54 181h142"/></svg>'),
+        'rounded_cube' => 'data:image/svg+xml,' . rawurlencode('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 210" fill="none" stroke="#FAF8F3" stroke-width="1.6"><rect x="44" y="45" width="135" height="120" rx="21"/><path d="M179 61l16-12v99l-16 17M195 49l-34-16H74L51 48M92 164V75h47v89m-10-51v13M54 181h142"/></svg>'),
         'cold' => 'data:image/svg+xml,' . rawurlencode('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 210" fill="none" stroke="#FAF8F3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="120" cy="75" rx="77" ry="25"/><ellipse cx="120" cy="75" rx="65" ry="17" stroke-width="1" opacity=".65"/><path d="M43 75l10 65c3 17 32 29 67 29s64-12 67-29l10-65M49 109c16 27 126 27 142 0M52 136c16 27 120 27 136 0"/><g stroke-width="1" opacity=".55"><path d="m67 94 8 65m19-60 4 68m22-67v69m26-70-4 68m31-73-8 65"/></g><path d="M82 72V43a8 8 0 0 1 16 0v10M82 57h16M112 77c12-6 21 6 34 0s18-3 23-1" stroke-width="1.4"/><path d="M157 24v15m-7-11 14 7m0-7-14 7" stroke-width="1.2" opacity=".7"/><path d="M48 181h144" stroke-width="1" opacity=".35"/></svg>'),
         'shower' => 'data:image/svg+xml,' . rawurlencode('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 210" fill="none" stroke="#FAF8F3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M81 158V40a16 16 0 0 1 16-16h40a16 16 0 0 1 16 16v9M75 158V40a22 22 0 0 1 22-22h40a22 22 0 0 1 22 22v9M145 49h22l9 9h-40Z"/><path d="M75 103h12m-6-6v12M54 168l32-14h91l23 14-32 15H77Z M54 168v5l23 15h91l32-15v-5"/><g stroke-width="1" opacity=".55"><path d="m72 168 27-14m-9 23 44-23m-22 29 56-29m-30 29 46-21M144 72v9m12-9v9m12-9v9m-24 16v9m12-9v9m12-9v9m-24 16v9m12-9v9m12-9v9"/></g><path d="M48 194h157" stroke-width="1" opacity=".35"/></svg>'),
         'heater' => 'data:image/svg+xml,' . rawurlencode('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 210" fill="none" stroke="#FAF8F3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M65 81h88v82H65Z M153 81l24-13v81l-24 14M65 81l24-13h88M106 68V21h21v47M106 31h21M75 163v13h12v-13m55 0v13h12v-14m13-9v13"/><rect x="77" y="94" width="64" height="50" rx="4"/><path d="M92 134c-8-10 0-18 6-23-2 9 5 10 7 15 8-8 10-16 7-22 18 14 20 24 10 32M147 109v15M83 153h45"/><g stroke-width="1" opacity=".55"><path d="m160 92 10-5m-10 13 10-5m-10 13 10-5M85 138l17-5m-3 8 27-5M111 26h11M111 40v20"/></g><path d="M51 184h140" stroke-width="1" opacity=".35"/></svg>'),
@@ -49,17 +51,22 @@ add_shortcode('saunafab_univers', static function () {
             <div class="sf-width">
                 <div class="sf-universe-intro"><div><p class="sf-kicker sf-kicker-light">Nos produits</p><h2 class="sf-title" id="sf-univers-title">Votre espace détente,<br><em>à votre façon.</em></h2></div><p>Saunas, bains froids, douches et foyers : découvrez nos produits pour créer un espace de bien-être qui vous ressemble.</p></div>
                 <div class="sf-universe-grid">
-                    <a class="sf-card sf-universe-card" href="<?php echo esc_url(is_front_page() ? '#sf-modeles' : home_url('/#sf-modeles')); ?>"><span class="sf-product-icon" aria-hidden="true" style="--sf-product-art: url('<?php echo $product_icons['sauna']; ?>')"></span><div class="sf-card-copy"><span>La détente</span><h3>Saunas</h3><p>Baril ou cube, trouvez votre modèle.</p></div></a>
-                    <a class="sf-card sf-universe-card" href="https://saunafab.ca/bains-froids/"><span class="sf-product-icon" aria-hidden="true" style="--sf-product-art: url('<?php echo $product_icons['cold']; ?>')"></span><div class="sf-card-copy"><span>Récupération</span><h3>Bains froids</h3><p>Stimuler. Respirer. Recommencer.</p></div></a>
-                    <a class="sf-card sf-universe-card" href="https://saunafab.ca/douches/"><span class="sf-product-icon" aria-hidden="true" style="--sf-product-art: url('<?php echo $product_icons['shower']; ?>')"></span><div class="sf-card-copy"><span>En plein air</span><h3>Douches</h3><p>Le cèdre, jusque sous la pluie.</p></div></a>
-                    <a class="sf-card sf-universe-card" href="https://saunafab.ca/foyers-et-porte-buches/"><span class="sf-product-icon" aria-hidden="true" style="--sf-product-art: url('<?php echo $product_icons['heater']; ?>')"></span><div class="sf-card-copy"><span>La chaleur</span><h3>Foyers</h3><p>Bois ou électrique, à votre rythme.</p></div></a>
+                    <a class="sf-card sf-universe-card" href="<?php echo esc_url(home_url('/test-sauna-baril/')); ?>"><span class="sf-product-icon" aria-hidden="true" style="--sf-product-art: url('<?php echo $product_icons['sauna']; ?>')"></span><div class="sf-card-copy"><h3>Sauna baril</h3><p>Le classique tout en rondeur.</p></div></a>
+                    <a class="sf-card sf-universe-card" href="<?php echo esc_url(home_url('/test-sauna-cube/')); ?>"><span class="sf-product-icon" aria-hidden="true" style="--sf-product-art: url('<?php echo $product_icons['cube']; ?>')"></span><div class="sf-card-copy"><h3>Sauna cube</h3><p>Des lignes droites et sobres.</p></div></a>
+                    <a class="sf-card sf-universe-card" href="<?php echo esc_url(home_url('/test-sauna-cube-coin-rond/')); ?>"><span class="sf-product-icon" aria-hidden="true" style="--sf-product-art: url('<?php echo $product_icons['rounded_cube']; ?>')"></span><div class="sf-card-copy"><h3>Sauna cube à coins ronds</h3><p>La silhouette du cube avec des coins arrondis.</p></div></a>
+                    <a class="sf-card sf-universe-card" href="<?php echo esc_url(home_url('/test-bain-froid/')); ?>"><span class="sf-product-icon" aria-hidden="true" style="--sf-product-art: url('<?php echo $product_icons['cold']; ?>')"></span><div class="sf-card-copy"><span>Récupération</span><h3>Bains froids</h3><p>Stimuler. Respirer. Recommencer.</p></div></a>
+                    <a class="sf-card sf-universe-card" href="<?php echo esc_url(home_url('/test-douche/')); ?>"><span class="sf-product-icon" aria-hidden="true" style="--sf-product-art: url('<?php echo $product_icons['shower']; ?>')"></span><div class="sf-card-copy"><span>En plein air</span><h3>Douches</h3><p>Le cèdre, jusque sous la pluie.</p></div></a>
+                    <a class="sf-card sf-universe-card" href="<?php echo esc_url(home_url('/test-foyer/')); ?>"><span class="sf-product-icon" aria-hidden="true" style="--sf-product-art: url('<?php echo $product_icons['heater']; ?>')"></span><div class="sf-card-copy"><span>La chaleur</span><h3>Foyers</h3><p>Bois ou électrique, à votre rythme.</p></div></a>
                 </div>
             </div>
         </section>
     </div>
     <?php
     return ob_get_clean();
-});
+};
+
+add_shortcode('saunafab_univers', $saunafab_univers_shortcode);
+add_shortcode('saunafab_univers_v2', $saunafab_univers_shortcode);
 
 add_shortcode('saunafab_sur_mesure', static function () {
     $images = [
@@ -114,8 +121,9 @@ add_shortcode('saunafab_modeles', static function () {
                     <div><p class="sf-kicker sf-kicker-light">Nos saunas</p><h2 class="sf-title" id="sf-modeles-title">Des modèles pour<br><em>tous les espaces.</em></h2></div>
                 </div>
                 <div class="sf-model-grid">
-                    <a class="sf-card" href="https://saunafab.ca/product/nos-sauna-baril/"><img src="<?php echo esc_url($images['baril']); ?>" alt="Sauna baril en cèdre massif"><div class="sf-card-copy"><span>01 / Le classique</span><h3>Sauna baril</h3><p>Authentique et chaleureux.</p></div><span class="sf-round-arrow">→</span></a>
-                    <a class="sf-card" href="https://saunafab.ca/product/nos-saunas-cube-copie/"><img src="<?php echo esc_url($images['cube']); ?>" alt="Sauna cube SaunaFab"><div class="sf-card-copy"><span>02 / La ligne pure</span><h3>Sauna cube</h3><p>Moderne et élégant.</p></div><span class="sf-round-arrow">→</span></a>
+                    <a class="sf-card" href="<?php echo esc_url(home_url('/test-sauna-baril/')); ?>"><img src="<?php echo esc_url($images['baril']); ?>" alt="Sauna baril en cèdre massif"><div class="sf-card-copy"><span>01 / Le classique</span><h3>Sauna baril</h3><p>Authentique et chaleureux.</p></div><span class="sf-round-arrow">→</span></a>
+                    <a class="sf-card" href="<?php echo esc_url(home_url('/test-sauna-cube/')); ?>"><img src="<?php echo esc_url($images['cube']); ?>" alt="Sauna cube SaunaFab"><div class="sf-card-copy"><span>02 / La ligne pure</span><h3>Sauna cube</h3><p>Moderne et élégant.</p></div><span class="sf-round-arrow">→</span></a>
+                    <a class="sf-card sf-card--rounded-cube" href="<?php echo esc_url(home_url('/test-sauna-cube-coin-rond/')); ?>"><div class="sf-card-copy"><h3>Sauna cube à coins ronds</h3><p>La silhouette du cube avec des coins arrondis.</p></div></a>
                 </div>
             </div>
         </section>
@@ -176,7 +184,7 @@ add_shortcode('saunafab_footer', static function () {
     ob_start();
     ?>
     <div class="sf-section-block">
-        <footer class="sf-footer"><div class="sf-width sf-footer-top"><a class="sf-brand" href="<?php echo esc_url(home_url('/')); ?>"><span>SaunaFab</span></a><p>La chaleur de la nature,<br><em>chez vous.</em></p><div class="sf-footer-links"><a href="<?php echo esc_url(is_front_page() ? '#sf-modeles' : home_url('/#sf-modeles')); ?>">Saunas</a><a href="<?php echo esc_url(is_front_page() ? '#sf-univers' : home_url('/#sf-univers')); ?>">Bains froids</a><a href="<?php echo esc_url(is_front_page() ? '#sf-contact' : home_url('/#sf-contact')); ?>">Nous joindre</a></div></div><div class="sf-width sf-footer-bottom"><span>© <?php echo esc_html(date('Y')); ?> SaunaFab.</span><span>Saunas non échangeables et non remboursables.</span><a href="https://saunafab.ca/en/">English ↗</a></div></footer>
+        <footer class="sf-footer"><div class="sf-width sf-footer-top"><a class="sf-brand" href="<?php echo esc_url(home_url('/')); ?>"><span>SaunaFab</span></a><p>La chaleur de la nature,<br><em>chez vous.</em></p><div class="sf-footer-links"><a href="<?php echo esc_url(is_front_page() ? '#sf-univers' : home_url('/#sf-univers')); ?>">Saunas</a><a href="<?php echo esc_url(is_front_page() ? '#sf-univers' : home_url('/#sf-univers')); ?>">Bains froids</a><a href="<?php echo esc_url(is_front_page() ? '#sf-contact' : home_url('/#sf-contact')); ?>">Nous joindre</a></div></div><div class="sf-width sf-footer-bottom"><span>© <?php echo esc_html(date('Y')); ?> SaunaFab.</span><span>Saunas non échangeables et non remboursables.</span><a href="https://saunafab.ca/en/">English ↗</a></div></footer>
     </div>
     <?php
     return ob_get_clean();

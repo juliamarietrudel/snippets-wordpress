@@ -6,7 +6,9 @@ add_shortcode('saunafab_catalogue_cartes', static function ($attributes = []) {
     $attributes = shortcode_atts(['sujet' => 'boutique'], $attributes);
     $pages = [
         'boutique' => ['sf-catalogue', 'Explorer les produits', [
-            ['Saunas', 'Comparer les modèles baril et cube.', '/saunas/'],
+            ['Sauna baril', 'Découvrir la forme cylindrique classique.', '/product/nos-saunas-baril-copie/'],
+            ['Sauna cube', 'Découvrir le modèle aux lignes droites.', '/product/nos-saunas-cube-copie/'],
+            ['Sauna cube à coins ronds', 'La silhouette du cube avec des coins arrondis.', '/product/nos-saunas-cube-coin-rond-copie/'],
             ['Bains froids', 'Découvrir le bain extérieur et préparer son installation.', '/bains-froids/'],
             ['Douches', 'Découvrir les douches extérieures en cèdre.', '/douches/'],
             ['Foyers', 'Comparer les options de chauffage Harvia.', '/foyers-et-porte-buches/'],

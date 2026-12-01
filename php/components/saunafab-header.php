@@ -8,22 +8,25 @@ add_shortcode('saunafab_header', function () {
     $groups = array(
         'Boutique' => array(
             'Sauna Cube' => '/product/nos-saunas-cube-copie/',
-            'Sauna baril' => '/product/nos-sauna-baril/',
+            'Sauna baril' => '/product/nos-saunas-baril-copie/',
+            'Sauna cube à coins ronds' => '/product/nos-saunas-cube-coin-rond-copie/',
             'Douche' => '/product/douche-copie/',
             'Bain froid' => '/product/bain-froid-copie-2/',
         ),
-        'Produits' => array(
-            'Saunas' => '/saunas/',
-            'Bains froids' => '/bains-froids/',
-            'Douches' => '/douches/',
-            'Foyers' => '/foyers-et-porte-buches/',
-            'Accessoires' => '/accessoires/',
+        'Détails des produits' => array(
+            'Sauna baril' => '/test-sauna-baril/',
+            'Sauna cube' => '/test-sauna-cube/',
+            'Sauna cube à coins ronds' => '/test-sauna-cube-coin-rond/',
+            'Bains froids' => '/test-bain-froid/',
+            'Douches' => '/test-douche/',
+            'Foyers' => '/test-foyer/',
+            'Accessoires' => '/test-accessoire/',
         ),
     );
     ob_start(); ?>
     <header class="sfh" id="<?php echo esc_attr($id); ?>">
         <div class="sfh__inner">
-            <a class="sfh__brand" href="<?php echo esc_url(home_url('/')); ?>" aria-label="SaunaFab — accueil">
+            <a class="sfh__brand" href="<?php echo esc_url(home_url('/test-accueil/')); ?>" aria-label="SaunaFab — accueil">
                 <img src="<?php echo esc_url($logo_url); ?>" alt="" width="64" height="64">
                 <span class="sfh__wordmark">SaunaFab</span>
             </a>
@@ -39,7 +42,7 @@ add_shortcode('saunafab_header', function () {
                         </ul>
                     </details>
                 <?php endforeach; ?>
-                <?php foreach (array_slice($groups['Boutique'], 0, 2, true) as $label => $path) : ?>
+                <?php foreach (array_slice($groups['Boutique'], 0, 3, true) as $label => $path) : ?>
                     <a class="sfh__nav-link" href="<?php echo esc_url(home_url($path)); ?>"><?php echo esc_html($label); ?></a>
                 <?php endforeach; ?>
                 <a class="sfh__nav-link" href="<?php echo esc_url(home_url('/elementor-2911/')); ?>">Contact</a>
@@ -56,7 +59,7 @@ add_shortcode('saunafab_header', function () {
         if (!root) return;
         const toggle = root.querySelector('.sfh__toggle');
         const nav = root.querySelector('.sfh__nav');
-        const mobile = window.matchMedia('(max-width: 980px)');
+        const mobile = window.matchMedia('(max-width: 1120px)');
         const dropdowns = [...root.querySelectorAll('details')];
         function closeDropdowns() { dropdowns.forEach(el => el.open = false); }
         function setOpen(open) {

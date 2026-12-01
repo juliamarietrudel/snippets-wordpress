@@ -11,7 +11,7 @@ add_filter('do_shortcode_tag', static function ($output, $tag) {
     $test_pages = [2943, 2992, 3096, 3116, 3140, 3152, 3157, 3166, 3201];
     $product_copies = [
         '/product/nos-saunas-cube' => '/product/nos-saunas-cube-copie/',
-        '/product/sauna-baril-82-pouces-4-places' => '/product/nos-sauna-baril/',
+        '/product/sauna-baril-82-pouces-4-places' => '/product/nos-saunas-baril-copie/',
         '/product/douche' => '/product/douche-copie/',
         '/product/bain-froid' => '/product/bain-froid-copie-2/',
     ];

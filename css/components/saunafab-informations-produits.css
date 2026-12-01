@@ -1,0 +1,338 @@
+.sf-product-info {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.sf-product-info.sf-section-block {
+    color: var(--sf-ink);
+    background: var(--sf-cream);
+    font-family: var(--sf-font-body);
+    line-height: 1.4;
+    overflow: hidden;
+}
+
+.sf-product-info.sf-section-block *,
+.sf-product-info.sf-section-block *::before,
+.sf-product-info.sf-section-block *::after { box-sizing: border-box; }
+.sf-product-info.sf-section-block img { display: block; max-width: 100%; }
+.sf-product-info.sf-section-block a { color: inherit; text-decoration: none; }
+.sf-product-info.sf-section-block button,
+.sf-product-info.sf-section-block input,
+.sf-product-info.sf-section-block textarea { font: inherit; }
+.sf-product-info.sf-section-block h1,
+.sf-product-info.sf-section-block h2,
+.sf-product-info.sf-section-block h3,
+.sf-product-info.sf-section-block p { margin-top: 0; }
+.sf-product-info.sf-section-block .sf-width { width: var(--sf-aligned-width); margin-inline: auto; }
+
+
+.sf-product-info.sf-section-block .sf-kicker { display: flex; align-items: center; gap: 12px; margin-bottom: 21px; color: var(--sf-muted); font-size: 10px; font-weight: 600; letter-spacing: .25em; text-transform: uppercase; }
+.sf-product-info.sf-section-block .sf-kicker::before { content: ''; width: 32px; height: 1px; background: currentColor; opacity: .65; }
+.sf-product-info.sf-section-block .sf-kicker-light { color: var(--sf-yellow); }
+.sf-product-info.sf-section-block .sf-title em { font-style: italic; font-weight: 500; }
+.sf-product-info.sf-section-block .sf-title { margin: 0; color: var(--sf-ink); font: 500 clamp(42px, 5vw, 63px)/.98 var(--sf-font-heading); letter-spacing: -.045em; }
+
+.sf-product-info.sf-section-block .sf-button { display: inline-flex; align-items: center; justify-content: center; gap: 13px; min-height: 49px; padding: 0 25px; border: 1px solid transparent; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer;  }
+.sf-product-info.sf-section-block .sf-button { transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease, color .2s ease, border-color .2s ease, filter .2s ease !important; }
+.sf-product-info.sf-section-block .sf-button-primary { background: var(--sf-accent); }
+.sf-product-info.sf-section-block .sf-button-blue { background: var(--sf-blue); }
+.sf-product-info.sf-section-block .sf-button:is(.sf-button-primary, .sf-button-blue),
+.sf-product-info.sf-section-block .sf-button:is(.sf-button-primary, .sf-button-blue):is(:hover, :focus, :active) { color: var(--sf-white); }
+.sf-product-info.sf-section-block .sf-button-outline { color: var(--sf-white); border-color: currentColor; background: transparent; }
+.sf-product-info.sf-section-block .sf-button-outline-dark { color: var(--sf-ink); }
+.sf-product-info.sf-section-block .sf-button:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+@media (hover: hover) and (pointer: fine) {
+    .sf-product-info.sf-section-block .sf-button:hover { transform: translateY(-2px); box-shadow: 0 5px 14px rgba(32,29,26,.12); }
+    .sf-product-info.sf-section-block .sf-button-primary:hover { filter: brightness(1.06); }
+    .sf-product-info.sf-section-block .sf-button-outline:hover { background-color: transparent; }
+    .sf-product-info.sf-section-block .sf-button-outline-dark:hover { background-color: rgba(32,29,26,.04); }
+}
+.sf-product-info.sf-section-block .sf-button:active { transform: translateY(0); box-shadow: none; }
+@media (prefers-reduced-motion: reduce) {
+    .sf-product-info.sf-section-block .sf-button { transition: none !important; }
+    .sf-product-info.sf-section-block .sf-button:hover { transform: none; }
+}
+
+
+.sf-product-info.sf-section-block .sf-benefits { position: relative; z-index: 2; margin-top: -1px; padding: 58px 0; background: var(--sf-blue); color: var(--sf-white); border-top: 1px solid rgba(250,248,243,.14); border-bottom: 1px solid rgba(250,248,243,.14); }
+.sf-product-info.sf-section-block .sf-benefit-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; }
+.sf-product-info.sf-section-block .sf-benefit { display: flex; align-items: flex-start; flex-direction: column; gap: 20px; padding: 0 28px; border-right: 1px solid rgba(250,248,243,.16); }
+.sf-product-info.sf-section-block .sf-benefit:first-child { padding-left: 0; }
+.sf-product-info.sf-section-block .sf-benefit:last-child { padding-right: 0; border-right: 0; }
+.sf-product-info.sf-section-block .sf-benefit-icon { display: grid; place-items: center; width: 54px; height: 54px; color: var(--sf-white); border: 1px solid rgba(250,248,243,.25); border-radius: 50%; background: rgba(250,248,243,.035); }
+.sf-product-info.sf-section-block .sf-benefit-icon svg { width: 27px; height: 27px; }
+.sf-product-info.sf-section-block .sf-benefit h3 { color: var(--sf-white); margin-bottom: 10px; font: 500 23px/1.15 var(--sf-font-heading); letter-spacing: -.02em; }
+.sf-product-info.sf-section-block .sf-benefit p { max-width: 215px; margin: 0; color: var(--sf-white); opacity: .75; font-size: 12px; line-height: 1.7; }
+
+/* Page sections share the typography, buttons and gutters defined for the homepage. */
+.sf-product-info.sf-section-block.sf-saunas {
+    padding-block: clamp(52px, 8vw, 104px);
+    line-height: 1.65;
+    scroll-margin-top: 120px;
+}
+
+.sf-product-info.sf-section-block.sf-saunas--light { background: var(--sf-white); }
+.sf-product-info.sf-section-block.sf-saunas--cream { background: var(--sf-cream); }
+.sf-product-info.sf-section-block.sf-saunas--dark { background: var(--sf-blue); color: var(--sf-white); }
+.sf-product-info.sf-section-block.sf-saunas--dark .sf-title { color: inherit; }
+
+.sf-product-info.sf-saunas .sf-saunas__stack { display: grid; gap: clamp(28px, 5vw, 52px); }
+.sf-product-info.sf-saunas .sf-saunas__heading { max-width: 660px; }
+.sf-product-info.sf-saunas .sf-saunas__heading > p:last-child { margin-bottom: 0; }
+.sf-product-info.sf-saunas .sf-title + p { margin-top: 18px; max-width: 54ch; }
+.sf-product-info.sf-saunas .sf-saunas__heading > .sf-button { margin-top: 12px; }
+
+.sf-product-info.sf-section-block.sf-saunas--hero {
+    position: relative;
+    display: grid;
+    align-items: center;
+    min-height: clamp(480px, 65vw, 650px);
+    isolation: isolate;
+}
+
+.sf-product-info.sf-saunas .sf-saunas__cover {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 62% 50%;
+}
+
+.sf-product-info.sf-saunas--hero::before {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(90deg, rgba(13, 31, 44, .93), rgba(13, 31, 44, .56) 36%, rgba(13, 31, 44, 0) 75%);
+    content: '';
+}
+
+.sf-product-info.sf-saunas .sf-saunas__hero-copy h1 {
+    margin-bottom: 24px;
+    color: inherit;
+    font: 500 clamp(47px, 8vw, 94px)/.98 var(--sf-font-heading);
+    letter-spacing: -.045em;
+}
+
+.sf-product-info.sf-saunas .sf-saunas__hero-copy > p:not(.sf-kicker) { max-width: 45ch; margin-bottom: 28px; }
+
+.sf-product-info.sf-saunas .sf-saunas__actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.sf-product-info.sf-section-block .sf-saunas__primary,
+.sf-product-info.sf-section-block .sf-saunas__primary:hover {
+    background: var(--sf-yellow);
+    color: var(--sf-blue);
+}
+
+.sf-product-info.sf-saunas .sf-saunas__models,
+.sf-product-info.sf-saunas .sf-saunas__split {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(22px, 4vw, 52px);
+}
+
+
+.sf-product-info.sf-saunas .sf-saunas__model {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid rgba(32, 29, 26, .14);
+    border-radius: var(--sf-radius);
+    background: var(--sf-cream);
+}
+
+.sf-product-info.sf-saunas .sf-saunas__model img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.sf-product-info.sf-saunas .sf-saunas__card-body { display: flex; flex: 1; flex-direction: column; align-items: flex-start; padding: clamp(22px, 4vw, 36px); }
+.sf-product-info.sf-saunas .sf-saunas__card-body .sf-button { margin-top: auto; }
+.sf-product-info.sf-saunas h3 { margin: 0 0 8px; color: inherit; font: 500 clamp(22px, 3vw, 32px)/1.15 var(--sf-font-heading); }
+
+/* Reuse homepage benefit cards with three columns for this section. */
+.sf-product-info.sf-saunas .sf-benefit-grid.sf-saunas__benefits {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.sf-product-info.sf-saunas .sf-saunas__benefits .sf-benefit p { max-width: 32ch; }
+
+@media (max-width: 900px) {
+    .sf-product-info.sf-saunas .sf-benefit-grid.sf-saunas__benefits { grid-template-columns: 1fr; row-gap: 0; }
+    .sf-product-info.sf-saunas .sf-saunas__benefits .sf-benefit {
+        flex-direction: row;
+        align-items: center;
+        padding: 24px 0;
+        border-right: 0;
+        border-bottom: 1px solid rgba(250, 248, 243, .16);
+    }
+    .sf-product-info.sf-saunas .sf-saunas__benefits .sf-benefit:first-child { padding-top: 0; }
+    .sf-product-info.sf-saunas .sf-saunas__benefits .sf-benefit:last-child { padding-bottom: 0; border-bottom: 0; }
+    .sf-product-info.sf-saunas .sf-saunas__benefits .sf-benefit-icon { flex-shrink: 0; }
+    .sf-product-info.sf-saunas .sf-saunas__benefits .sf-benefit p { max-width: none; }
+}
+
+.sf-product-info.sf-saunas .sf-saunas__steps { margin: 0; padding-inline-start: 1.6em; }
+.sf-product-info.sf-saunas .sf-saunas__steps li + li { margin-top: 18px; }
+.sf-product-info.sf-saunas .sf-saunas__steps li::marker {
+    color: inherit;
+    font: 500 clamp(22px, 3vw, 32px)/1.15 var(--sf-font-heading);
+}
+
+.sf-product-info.sf-saunas .sf-saunas__faq details { border-block-start: 1px solid rgba(32, 29, 26, .2); }
+.sf-product-info.sf-saunas .sf-saunas__faq details:last-child { border-block-end: 1px solid rgba(32, 29, 26, .2); }
+.sf-product-info.sf-saunas .sf-saunas__faq summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding-block: 15px;
+    color: var(--sf-blue);
+    cursor: pointer;
+    font-weight: 600;
+    list-style: none;
+}
+
+.sf-product-info.sf-saunas .sf-saunas__faq summary::-webkit-details-marker { display: none; }
+.sf-product-info.sf-saunas .sf-saunas__faq summary::after {
+    width: 9px;
+    height: 9px;
+    margin-inline-end: 4px;
+    border-inline-end: 2px solid currentColor;
+    border-block-end: 2px solid currentColor;
+    transform: rotate(45deg);
+    content: '';
+}
+.sf-product-info.sf-saunas .sf-saunas__faq details[open] summary::after { transform: rotate(225deg); }
+.sf-product-info.sf-saunas .sf-saunas__faq summary:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+.sf-product-info.sf-saunas .sf-saunas__faq p { margin: 0 0 18px; }
+.sf-product-info.sf-saunas--cta .sf-saunas__split { align-items: center; }
+.sf-product-info.sf-saunas--cta .sf-saunas__actions { justify-content: flex-end; }
+
+@media (max-width: 740px) {
+    .sf-product-info.sf-saunas .sf-saunas__models, .sf-product-info.sf-saunas .sf-saunas__split { grid-template-columns: 1fr; }
+    .sf-product-info.sf-saunas--hero::before { background: linear-gradient(90deg, rgba(13, 31, 44, .88), rgba(13, 31, 44, .58) 40%, rgba(13, 31, 44, 0) 75%); }
+    .sf-product-info.sf-saunas--cta .sf-saunas__actions { justify-content: flex-start; }
+}
+
+
+/* The arrows overlay the images, keeping the strip edge to edge. */
+.sf-product-info.sf-sauna-gallery {
+    position: relative;
+    /* The looping track must not contribute to the page's intrinsic width. */
+    contain: inline-size;
+    overflow: clip;
+}
+
+.sf-product-info.sf-sauna-gallery .sf-sauna-gallery__controls[hidden] { display: none; }
+.sf-product-info.sf-sauna-gallery .sf-sauna-gallery__controls button {
+    position: absolute;
+    inset-block: 0;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    width: clamp(48px, 9vw, 144px);
+    height: 100%;
+    padding: 0 clamp(12px, 2.5vw, 32px);
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--sf-white, #faf8f3);
+    font: 400 clamp(24px, 3vw, 38px)/1 var(--sf-font-body, Arial, sans-serif);
+    cursor: pointer;
+}
+
+.sf-product-info.sf-sauna-gallery .sf-sauna-gallery__controls button[data-step="-1"] {
+    --sf-gallery-fade-direction: to right;
+    left: 0;
+    justify-content: flex-start;
+}
+
+.sf-product-info.sf-sauna-gallery .sf-sauna-gallery__controls button[data-step="1"] {
+    --sf-gallery-fade-direction: to left;
+    right: 0;
+    justify-content: flex-end;
+}
+
+.sf-product-info.sf-sauna-gallery .sf-sauna-gallery__controls button:hover {
+    background: transparent;
+    color: var(--sf-white, #faf8f3);
+}
+
+.sf-product-info.sf-sauna-gallery .sf-sauna-gallery__controls button::before {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(var(--sf-gallery-fade-direction), rgba(7, 18, 27, .88), transparent);
+    opacity: .82;
+    pointer-events: none;
+    transition: opacity 700ms ease-in-out;
+    content: '';
+}
+
+.sf-product-info.sf-sauna-gallery .sf-sauna-gallery__controls button span { position: relative; }
+.sf-product-info.sf-sauna-gallery .sf-sauna-gallery__controls button:hover::before { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+    .sf-product-info.sf-sauna-gallery .sf-sauna-gallery__controls button::before { transition: none; }
+}
+
+.sf-product-info.sf-sauna-gallery :focus-visible { outline: 2px solid var(--sf-yellow, #ecd8a9); outline-offset: -2px; }
+.sf-product-info.sf-sauna-gallery .sf-sauna-gallery__track {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: calc(100% / 3);
+    gap: 0;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    list-style: none;
+}
+
+.sf-product-info.sf-sauna-gallery .sf-sauna-gallery__track::-webkit-scrollbar { display: none; }
+.sf-product-info.sf-sauna-gallery .sf-sauna-gallery__track li {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    scroll-snap-align: start;
+}
+
+.sf-product-info.sf-sauna-gallery .sf-sauna-gallery__track img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+@media (max-width: 740px) {
+    .sf-product-info.sf-sauna-gallery .sf-sauna-gallery__track { grid-auto-columns: 100%; }
+}
+
+
+/* Product information pages also use the site's shared color and font variables. */
+.sf-product-info .sf-width {
+    width: var(--sf-aligned-width, min(1180px, calc(100% - 38px)));
+}
+
+.sf-product-info .sf-product-info__items {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    gap: 16px;
+    margin-top: 32px;
+}
+
+.sf-product-info__items article {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    padding: 20px;
+    border: 1px solid rgba(22, 53, 75, .18);
+    border-radius: var(--sf-radius, 16px);
+}
+
+.sf-product-info__items a { text-decoration: underline; }
+.sf-product-info.sf-product-info--photos-1 .sf-sauna-gallery__track { grid-auto-columns: 100%; }
+
+@media (min-width: 741px) {
+    .sf-product-info.sf-product-info--photos-2 .sf-sauna-gallery__track { grid-auto-columns: 50%; }
+}
