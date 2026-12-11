@@ -7,8 +7,8 @@ add_shortcode('saunafab_header', function () {
     $logo_url = 'https://saunafab.ca/wp-content/uploads/2024/07/cropped-logo-saunafab.png';
     $groups = array(
         'Boutique' => array(
-            'Sauna Cube' => '/product/nos-saunas-cube-copie/',
             'Sauna baril' => '/product/nos-saunas-baril-copie/',
+            'Sauna cube' => '/product/nos-saunas-cube-copie/',
             'Sauna cube à coins ronds' => '/product/nos-saunas-cube-coin-rond-copie/',
             'Douche' => '/product/douche-copie/',
             'Bain froid' => '/product/bain-froid-copie-2/',

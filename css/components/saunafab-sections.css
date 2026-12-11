@@ -141,24 +141,11 @@
 .sf-section-block .sf-universe-intro { display: flex; align-items: flex-end; justify-content: space-between; gap: 45px; margin-bottom: 45px; }
 .sf-section-block .sf-universe-intro > p { max-width: 355px; margin: 0 0 4px; color: rgba(250,248,243,.72); font-size: 14px; line-height: 1.65; }
 .sf-section-block .sf-universe-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-.sf-section-block .sf-universe-card { height: 348px; color: var(--sf-white); background: var(--sf-blue); border: 1px solid rgba(250,248,243,.25); transition: background-color .2s ease-in-out, color .2s ease-in-out, border-color .2s ease-in-out; }
-.sf-section-block .sf-universe-card::before,
-.sf-section-block .sf-universe-card::after { display: none; }
-.sf-section-block .sf-universe-card .sf-card-copy span,
-.sf-section-block .sf-universe-card .sf-card-copy h3,
-.sf-section-block .sf-universe-card .sf-card-copy p { color: inherit; }
-.sf-section-block .sf-universe-card .sf-card-copy span { opacity: .7; }
-.sf-section-block .sf-universe-card .sf-card-copy p { opacity: .82; }
-.sf-section-block .sf-product-icon { position: absolute; inset: 24px 16px 125px; background-color: currentColor; -webkit-mask: var(--sf-product-art) center / contain no-repeat; mask: var(--sf-product-art) center / contain no-repeat; opacity: .75; transition: opacity .2s ease; }
-.sf-section-block .sf-universe-card:focus-visible { color: var(--sf-blue); background-color: var(--sf-white); border-color: var(--sf-white); outline: 2px solid var(--sf-white); outline-offset: 4px; }
-@media (hover: hover) and (pointer: fine) {
-    .sf-section-block .sf-universe-card:hover { color: var(--sf-blue); background-color: var(--sf-white); border-color: var(--sf-white); }
-    .sf-section-block .sf-universe-card:hover .sf-product-icon { opacity: 1; }
-}
-@media (prefers-reduced-motion: reduce) {
-    .sf-section-block .sf-universe-card,
-    .sf-section-block .sf-product-icon { transition: none; }
-}
+.sf-section-block .sf-universe-card { height: 348px; background: var(--sf-blue); border: 1px solid rgba(250,248,243,.25); }
+.sf-section-block .sf-universe-card > img { filter: none; }
+.sf-section-block .sf-universe-card::before { display: none; }
+.sf-section-block .sf-universe-card::after { background: linear-gradient(0deg, rgba(9,15,14,.94), rgba(9,15,14,.72) 24%, transparent 64%); }
+.sf-section-block .sf-universe-card:focus-visible { outline: 2px solid var(--sf-white); outline-offset: 4px; }
 
 /* ==============================================================
    08. Testimonials

@@ -2,7 +2,7 @@
 $saunafab_contact_shortcode = static function ($attributes = []) {
     // A page that already has the custom menu can opt out with header="no".
     $attributes = shortcode_atts(['header' => 'yes'], $attributes);
-    $address = '250 route 139, porte 3, local 5, Acton Vale, Québec J0H 1A0';
+    $address = '250 route 139, porte 3, local 4, Acton Vale, Québec J0H 1A0';
     $directions_url = 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode($address);
 
     $title_id = wp_unique_id('sf-contact-page-title-');
@@ -21,7 +21,7 @@ $saunafab_contact_shortcode = static function ($attributes = []) {
         <address class="sf-contact-details">
             <a href="tel:+18193145586">819 314-5586</a>
             <a href="mailto:saunafab@gmail.com">saunafab@gmail.com</a>
-            <p>250 route 139, porte 3, local 5<br>Acton Vale, Québec J0H 1A0<br>Visites sur rendez-vous</p>
+            <p>250 route 139, porte 3, local 4<br>Acton Vale, Québec J0H 1A0<br>Visites sur rendez-vous</p>
             <a class="sf-contact-directions" href="<?php echo esc_url($directions_url); ?>">Voir l’itinéraire</a>
         </address>
     </section>
