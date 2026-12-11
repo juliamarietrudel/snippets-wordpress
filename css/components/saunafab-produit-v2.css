@@ -339,22 +339,35 @@ body.single-product #sf-produit-achat .wpr-product-add-to-cart .wpr-add-to-cart-
     color: var(--sf-blue, #16354b);
 }
 
-body.single-product #sf-produit-achat .wpr-product-add-to-cart .single_add_to_cart_button {
+body.single-product :is(#sf-produit-achat .wpr-product-add-to-cart, :is(.sf-produit-configuration, #sf-produit-configuration) .wpr-product-add-to-cart, .elementor-widget-wpr-product-add-to-cart:has(.wcpa_wrap)) .single_add_to_cart_button {
+    transition: transform .2s ease, box-shadow .2s ease;
     flex: 0 0 auto;
-    width: 100%;
+    width: 100% !important;
     height: auto;
-    min-height: 50px;
+    min-height: 50px !important;
     margin: 0;
-    padding: 10px 22px;
-    border: 0;
-    border-radius: 10px;
-    background: var(--sf-blue, #16354b);
-    color: var(--sf-white, #faf8f3);
-    font: 600 14px/1.4 var(--sf-font-body, Arial, sans-serif);
+    padding: 10px 22px !important;
+    border: 0 !important;
+    border-radius: 999px !important;
+    background: var(--sf-blue, #16354b) !important;
+    color: var(--sf-white, #faf8f3) !important;
+    font: 600 14px/1.4 var(--sf-font-body, Arial, sans-serif) !important;
 }
 
-body.single-product #sf-produit-achat .wpr-product-add-to-cart .single_add_to_cart_button:hover {
-    background: var(--sf-ink, #201d1a);
+body.single-product :is(#sf-produit-achat .wpr-product-add-to-cart, :is(.sf-produit-configuration, #sf-produit-configuration) .wpr-product-add-to-cart, .elementor-widget-wpr-product-add-to-cart:has(.wcpa_wrap)) .single_add_to_cart_button:hover {
+    background: var(--sf-blue, #16354b) !important;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    body.single-product :is(#sf-produit-achat .wpr-product-add-to-cart, :is(.sf-produit-configuration, #sf-produit-configuration) .wpr-product-add-to-cart, .elementor-widget-wpr-product-add-to-cart:has(.wcpa_wrap)) .single_add_to_cart_button:enabled:not(.disabled):not([aria-disabled="true"]):hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 14px rgba(32, 29, 26, .12);
+    }
+
+    body.single-product :is(#sf-produit-achat .wpr-product-add-to-cart, :is(.sf-produit-configuration, #sf-produit-configuration) .wpr-product-add-to-cart, .elementor-widget-wpr-product-add-to-cart:has(.wcpa_wrap)) .single_add_to_cart_button:active {
+        transform: translateY(0);
+        box-shadow: none;
+    }
 }
 
 body.single-product #sf-produit-achat :is(select, input.qty, button):focus-visible {
@@ -384,4 +397,9 @@ body.single-product #sf-produit-achat :is(select, input.qty, button):focus-visib
     body.single-product #sf-produit-achat:has(> :is(.sf-produit-media, #sf-produit-media) + :is(.sf-produit-configuration, #sf-produit-configuration)) {
         grid-template-columns: minmax(0, 1fr);
     }
+}
+
+/* Hide the quantity controls while retaining WooCommerce's submitted quantity. */
+body.single-product :is(#sf-produit-achat .wpr-product-add-to-cart, :is(.sf-produit-configuration, #sf-produit-configuration) .wpr-product-add-to-cart, .elementor-widget-wpr-product-add-to-cart:has(.wcpa_wrap)) .wpr-quantity-wrapper {
+    display: none !important;
 }

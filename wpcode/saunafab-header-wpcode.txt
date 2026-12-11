@@ -44,10 +44,7 @@ add_shortcode('saunafab_header', function () {
                 <?php foreach (array_slice($groups['Boutique'], 0, 3, true) as $label => $path) : ?>
                     <a class="sfh__nav-link" href="<?php echo esc_url(home_url($path)); ?>"><?php echo esc_html($label); ?></a>
                 <?php endforeach; ?>
-                <a class="sfh__nav-link" href="<?php echo esc_url(home_url('/elementor-2911/')); ?>">Contact</a>
-                <?php if (function_exists('wc_get_cart_url')) : ?>
-                    <a class="sfh__cart" href="<?php echo esc_url(wc_get_cart_url()); ?>" aria-label="Voir le panier"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 3h3l3 13h11l3-9H6"/><circle cx="9" cy="21" r="1"/><circle cx="18" cy="21" r="1"/></svg></a>
-                <?php endif; ?>
+                <a class="sfh__nav-link" href="<?php echo esc_url(home_url('/test-contact/')); ?>">Contact</a>
             </nav>
         </div>
     </header>

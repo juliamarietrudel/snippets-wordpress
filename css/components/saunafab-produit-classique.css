@@ -127,7 +127,7 @@ body.single-product :is(#sf-produit-classique, .elementor-element-7554cdc) .wpr-
 
 body.single-product :is(#sf-produit-classique, .elementor-element-7554cdc) .wpr-product-price :is(.amount, .woocommerce-Price-currencySymbol) {
     color: inherit;
-    font: 600 clamp(28px, 4vw, 44px)/1.15 var(--sf-classic-heading);
+    font: 600 clamp(25px, 3.5vw, 38px)/1.15 var(--sf-classic-heading);
 }
 
 body.single-product :is(#sf-produit-classique, .elementor-element-7554cdc) .wpr-product-add-to-cart form.cart {
@@ -199,6 +199,7 @@ body.single-product :is(#sf-produit-classique, .elementor-element-7554cdc) .wpr-
 }
 
 body.single-product :is(#sf-produit-classique, .elementor-element-7554cdc) .wpr-product-add-to-cart .single_add_to_cart_button {
+    transition: transform .2s ease, box-shadow .2s ease;
     flex: 1 1 165px;
     width: auto;
     min-height: 50px;
@@ -206,7 +207,7 @@ body.single-product :is(#sf-produit-classique, .elementor-element-7554cdc) .wpr-
     margin: 0;
     padding: 10px 18px;
     border: 0;
-    border-radius: 10px;
+    border-radius: 999px;
     background: var(--sf-classic-blue);
     color: var(--sf-classic-white);
     font: 600 14px/1.4 var(--sf-classic-body);
@@ -214,7 +215,19 @@ body.single-product :is(#sf-produit-classique, .elementor-element-7554cdc) .wpr-
 }
 
 body.single-product :is(#sf-produit-classique, .elementor-element-7554cdc) .wpr-product-add-to-cart .single_add_to_cart_button:hover {
-    background: var(--sf-ink, #201d1a);
+    background: var(--sf-classic-blue) !important;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    body.single-product :is(#sf-produit-classique, .elementor-element-7554cdc) .wpr-product-add-to-cart .single_add_to_cart_button:enabled:not(.disabled):not([aria-disabled="true"]):hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 14px rgba(32, 29, 26, .12);
+    }
+
+    body.single-product :is(#sf-produit-classique, .elementor-element-7554cdc) .wpr-product-add-to-cart .single_add_to_cart_button:active {
+        transform: translateY(0);
+        box-shadow: none;
+    }
 }
 
 body.single-product :is(#sf-produit-classique, .elementor-element-7554cdc) :is(a, input.qty, button):focus-visible {
@@ -234,4 +247,9 @@ body.single-product :is(#sf-produit-classique, .elementor-element-7554cdc) :is(a
         > .e-con:has(.elementor-widget-wpr-product-add-to-cart) {
         grid-area: auto;
     }
+}
+
+/* Hide the quantity controls while retaining WooCommerce's submitted quantity. */
+body.single-product :is(#sf-produit-classique, .elementor-element-7554cdc) .wpr-product-add-to-cart .wpr-quantity-wrapper {
+    display: none !important;
 }
